@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-skills-lite"
+version = "0.1.0"
+description = "一个刻意写小的 Agent Skills + MCP(stdio) 实现：把普通 Python 函数变成 Agent 可调用的工具"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ssdcpu" }]
+keywords = ["agent", "skills", "mcp", "llm", "tool-calling"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+agent-skills = "agent_skills.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ssdcpu/llm"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
